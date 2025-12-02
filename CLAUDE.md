@@ -28,6 +28,5 @@ kubectl config get-contexts
 ## Deployment
 
 ```bash
-cp k8s-context.5s.sh ~/Library/Application\ Support/SwiftBar/Plugins/
-chmod +x ~/Library/Application\ Support/SwiftBar/Plugins/k8s-context.5s.sh
+make install
 ```

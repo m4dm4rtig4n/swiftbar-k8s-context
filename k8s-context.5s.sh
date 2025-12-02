@@ -36,15 +36,15 @@ echo "---"
 # List all contexts with indicator
 echo "Switch Context:"
 kubectl config get-contexts --no-headers | while read -r line; do
-    # Parse the line
-    CURRENT_MARKER=$(echo "$line" | awk '{print $1}')
-    CONTEXT_NAME=$(echo "$line" | awk '{print $2}')
-    CLUSTER=$(echo "$line" | awk '{print $3}')
-
-    if [ "$CURRENT_MARKER" = "*" ]; then
+    # Parse the line - handle both cases: with and without * marker
+    if [[ "$line" == \** ]]; then
+        # Current context: * is first character
+        CONTEXT_NAME=$(echo "$line" | awk '{print $2}')
         echo "✓ $CONTEXT_NAME | color=green terminal=false"
     else
-        echo "$CONTEXT_NAME | bash='kubectl' param1='config' param2='use-context' param3='$CONTEXT_NAME' terminal=false refresh=true"
+        # Other contexts: no * marker, context name is first field
+        CONTEXT_NAME=$(echo "$line" | awk '{print $1}')
+        echo "$CONTEXT_NAME | bash='kubectl' param1='config' param2='use-context' param3=\"$CONTEXT_NAME\" terminal=false refresh=true"
     fi
 done
 

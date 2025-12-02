@@ -23,11 +23,9 @@ A SwiftBar plugin to display and switch Kubernetes contexts from your macOS menu
    brew install swiftbar
    ```
 
-2. Copy the plugin to your SwiftBar plugins directory:
+2. Install the plugin:
    ```bash
-   cp k8s-context.5s.sh ~/Library/Application\ Support/SwiftBar/Plugins/
-   cp k8s-icon.png ~/Library/Application\ Support/SwiftBar/Plugins/
-   chmod +x ~/Library/Application\ Support/SwiftBar/Plugins/k8s-context.5s.sh
+   make install
    ```
 
 3. Refresh SwiftBar or restart the application
